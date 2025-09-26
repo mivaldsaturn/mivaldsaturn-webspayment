@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mivaldsaturn Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('https://files.catbox.moe/3xmeht.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Halaman Profil */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            margin-top: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .profile h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .profile p {
+            font-size: 1.2rem;
+            color: #ddd;
+            text-align: center;
+        }
+
+        /* Menu Sosial Media */
+        .social-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease;
+            width: 100px;
+        }
+
+        .social-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-item span {
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Menu Shop */
+        .shop-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .shop-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .shop-item:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .shop-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .shop-item .price {
+            font-size: 1.1rem;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .shop-item.selected .price {
+            display: block;
+        }
+
+        /* Tombol */
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .btn-center {
+            display: block;
+            margin: 30px auto;
+            text-align: center;
+            width: 200px;
+        }
+
+        /* Halaman Pembayaran */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            width: 250px;
+        }
+
+        .payment-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #128C7E; /* Warna hijau WhatsApp untuk Dana */
+        }
+
+        .payment-info {
+            margin: 15px 0;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Halaman Upload Bukti */
+        .upload-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 40px 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .upload-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 20px;
+            display: none;
+            border-radius: 5px;
+        }
+
+        /* Halaman Kontak */
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-option {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            width: 250px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-option:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-option i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4CAF50;
+        }
+
+        /* Navigasi Halaman */
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background-color: #4CAF50;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .profile h2 {
+                font-size: 2rem;
+            }
+            
+            .shop-menu {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .payment-methods, .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio untuk musik latar -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/efkzm4.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Halaman Profil 1 -->
+    <div class="container">
+        <div class="page active" id="page1">
+            <div class="profile">
+                <img src="https://files.catbox.moe/a78nhx.jpg" alt="Mival" class="profile-img">
+                <h2>mivaldsaturn</h2>
+                <p>hi mival</p>
+            </div>
+
+            <div class="social-menu">
+                <a href="https://whatsapp.com/channel/0029VbBDPmbEVccAz80tiq0G" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #25D366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.youtube.com/@mivaldsaturn" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #FF0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://t.me/infomival" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #0088cc;">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <span>Telegram</span>
+                </a>
+                <a href="#" class="social-item" id="shopBtn">
+                    <div class="social-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span>Shop</span>
+                </a>
+            </div>
+
+            <div class="page-nav">
+                <div class="nav-dot active" data-page="page1"></div>
+                <div class="nav-dot" data-page="page2"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Profil 2 -->
+        <div class="page" id="page2">
+            <div class="profile">
+                <img src="https://files.catbox.moe/a78nhx.jpg" alt="Mival Project" class="profile-img">
+                <h2>mivaldsaturn project</h2>
+                <p>Developer & Content Creator</p>
+            </div>
+
+            <div class="social-menu">
+                <a href="https://whatsapp.com/channel/0029VbBDPmbEVccAz80tiq0G" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #25D366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.youtube.com/@mivaldsaturn" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #FF0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://t.me/infomival" class="social-item" target="_blank">
+                    <div class="social-icon" style="background-color: #0088cc;">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <span>Telegram</span>
+                </a>
+                <a href="#" class="social-item" id="shopBtn2">
+                    <div class="social-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span>Shop</span>
+                </a>
+            </div>
+
+            <div class="page-nav">
+                <div class="nav-dot" data-page="page1"></div>
+                <div class="nav-dot active" data-page="page2"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Shop -->
+        <div class="page" id="pageShop">
+            <h2 style="text-align: center; margin-bottom: 30px;">Pilih Produk</h2>
+            
+            <div class="shop-menu">
+                <div class="shop-item" data-price="5000">
+                    <h3>NOKOS INDO 🇮🇩</h3>
+                    <div class="price">Rp 5.000</div>
+                </div>
+                <div class="shop-item" data-price="20000">
+                    <h3>FILE BADAK 🦏</h3>
+                    <div class="price">Rp 20.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>RESELLER PANEL 🚀</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>ADP 👨‍💻</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+                <div class="shop-item" data-price="5000">
+                    <h3>JASA RENAME 📝</h3>
+                    <div class="price">Rp 5.000</div>
+                </div>
+                <div class="shop-item" data-price="15000">
+                    <h3>SCRIPT MD</h3>
+                    <div class="price">Rp 15.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>SCRIPT PUSH</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>SCRIPT BUG</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+                <div class="shop-item" data-price="5000">
+                    <h3>PARTNER MIVAL</h3>
+                    <div class="price">Rp 5.000</div>
+                </div>
+                <div class="shop-item" data-price="5000">
+                    <h3>MURBAN</h3>
+                    <div class="price">Rp 5.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>MURUNBAN</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+                <div class="shop-item" data-price="10000">
+                    <h3>MURBUG</h3>
+                    <div class="price">Rp 10.000</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-center" id="continueBtn" style="display: none;">Lanjutkan</button>
+
+            <div class="page-nav">
+                <div class="nav-dot" data-page="page1"></div>
+                <div class="nav-dot" data-page="page2"></div>
+                <div class="nav-dot active" data-page="pageShop"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Pembayaran -->
+        <div class="page" id="pagePayment">
+            <h2 style="text-align: center; margin-bottom: 30px;">Metode Pembayaran</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <div class="payment-logo">
+                        <i class="fas fa-wallet" style="color: #128C7E;"></i>
+                    </div>
+                    <h3>DANA</h3>
+                    <div class="payment-info">
+                        <p>085194732962</p>
+                        <p>atas nama: vall</p>
+                    </div>
+                    <button class="copy-btn" data-number="085194732962">Salin Nomor</button>
+                </div>
+                
+                <div class="payment-method">
+                    <div class="payment-logo">
+                        <i class="fas fa-money-bill-wave" style="color: #00A3E0;"></i>
+                    </div>
+                    <h3>GOPAY</h3>
+                    <div class="payment-info">
+                        <p>085194732962</p>
+                        <p>atas nama: vall</p>
+                    </div>
+                    <button class="copy-btn" data-number="085194732962">Salin Nomor</button>
+                </div>
+            </div>
+            
+            <button class="btn btn-center" id="uploadProofBtn">Kirim Bukti Transfer</button>
+
+            <div class="page-nav">
+                <div class="nav-dot" data-page="page1"></div>
+                <div class="nav-dot" data-page="page2"></div>
+                <div class="nav-dot" data-page="pageShop"></div>
+                <div class="nav-dot active" data-page="pagePayment"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Upload Bukti -->
+        <div class="page" id="pageUpload">
+            <h2 style="text-align: center; margin-bottom: 30px;">Kirim Bukti Transfer</h2>
+            
+            <div class="upload-container">
+                <p>Silakan upload bukti transfer Anda</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Klik atau seret gambar ke sini</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+                
+                <img id="uploadPreview" class="upload-preview" alt="Preview">
+                
+                <button class="btn" id="sendProofBtn" style="display: none;">Kirim Bukti Transfer ke Owner</button>
+            </div>
+
+            <div class="page-nav">
+                <div class="nav-dot" data-page="page1"></div>
+                <div class="nav-dot" data-page="page2"></div>
+                <div class="nav-dot" data-page="pageShop"></div>
+                <div class="nav-dot" data-page="pagePayment"></div>
+                <div class="nav-dot active" data-page="pageUpload"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Kontak -->
+        <div class="page" id="pageContact">
+            <h2 style="text-align: center; margin-bottom: 30px;">Hubungi Owner</h2>
+            
+            <div class="contact-options">
+                <div class="contact-option" id="whatsappContact">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>wa.me/6285194732962</p>
+                </div>
+                
+                <div class="contact-option" id="telegramContact">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram</h3>
+                    <p>t.me/mivaldsaturn</p>
+                </div>
+            </div>
+
+            <div class="page-nav">
+                <div class="nav-dot" data-page="page1"></div>
+                <div class="nav-dot" data-page="page2"></div>
+                <div class="nav-dot" data-page="pageShop"></div>
+                <div class="nav-dot" data-page="pagePayment"></div>
+                <div class="nav-dot" data-page="pageUpload"></div>
+                <div class="nav-dot active" data-page="pageContact"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>WEBSITE INI DIBUAT OLEH DEVELOPER : MIVALDSATURN DIBANTU OLEH DEEPSEEK 🗿</p>
+    </footer>
+
+    <script>
+        //
